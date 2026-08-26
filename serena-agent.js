@@ -1,6 +1,7 @@
 require('dotenv').config();
 const axios = require('axios');
-const cron = require('node-cron');
+const cron = require('node-cron'); 
+const http = require('http');
 
 const SLACK_TOKEN = process.env.SLACK_TOKEN;
 const ONENOTE_CLIENT_ID = process.env.ONENOTE_CLIENT_ID;
@@ -254,4 +255,12 @@ cron.schedule('0 9 * * *', () => {
 });
 
 // Also run on startup for testing
+// HTTP server to keep Render alive
+const PORT = process.env.PORT || 3000;
+http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end('🤖 Serena is running!\n');
+}).listen(PORT, () => {
+  console.log(`✅ Server listening on port ${PORT}`);
+});
 console.log('🤖 Serena is active and will run at 9 AM daily (timezone: ' + process.env.TZ + ')');
